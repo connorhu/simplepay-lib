@@ -57,10 +57,10 @@ final readonly class Transaction
             orderRef: PayloadReader::string($payload, 'orderRef'),
             transactionId: PayloadReader::string($payload, 'transactionId'),
             status: TransactionStatus::fromApi(PayloadReader::string($payload, 'status')),
-            total: ($hasTotal && null !== $currency)
+            total: $hasTotal
                 ? Money::fromApiValue(PayloadReader::scalarAmount($payload, 'total'), $currency)
                 : null,
-            remainingTotal: ($hasRemainingTotal && null !== $currency)
+            remainingTotal: $hasRemainingTotal
                 ? Money::fromApiValue(PayloadReader::scalarAmount($payload, 'remainingTotal'), $currency)
                 : null,
             paymentDate: PayloadReader::nullableDateTime($payload, 'paymentDate'),
